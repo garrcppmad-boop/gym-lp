@@ -1,0 +1,264 @@
+<!DOCTYPE html><!-- 「これはHTMLのファイルです」という宣言。必ず1行目に書く -->
+<html lang="ja"><!-- ページ全体の始まり。lang="ja" は「日本語のページです」という意味 -->
+<head><!-- ここから下は、画面には出ない「設定」を書く場所 -->
+  <meta charset="UTF-8"><!-- 文字の種類の指定。これがないと日本語が文字化けすることがある -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- スマホで見たとき、画面の幅に合わせて表示させる -->
+  <title>KICKOFF GYM｜運動ゼロからはじめるパーソナルジム</title><!-- ブラウザのタブに出る名前 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"><!-- Googleフォントのサーバーに先につないでおく（読み込みが速くなる） -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><!-- フォントの本体があるサーバーにも先につないでおく -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet"><!-- 日本語用の「Noto Sans JP」（900はとても太い文字）と、英語・数字用の「Oswald」（細長くて力強い文字）を読み込む -->
+  <link rel="stylesheet" href="css/style.css"><!-- 見た目を決めるCSSファイルを読み込む -->
+</head><!-- 設定の場所はここで終わり -->
+<body><!-- ここから下が、画面に表示される中身 -->
+
+  <!-- ===== 1. ヘッダー ===== -->
+  <header class="header"><!-- ページの一番上の部分（ヘッダー） -->
+    <div class="header-inner"><!-- 中身をまとめる箱。ロゴ・メニュー・ボタンを横に並べる -->
+      <a href="#" class="logo"><!-- ロゴ。押すとページの一番上へ戻る -->
+        <img src="images/logo.svg" alt="" width="32" height="32"><!-- ロゴのマーク。ジムの名前を文字でも書いているので alt="" にする -->
+        KICKOFF GYM<!-- ジムの名前 -->
+      </a><!-- ロゴはここで終わり -->
+      <nav class="nav"><!-- メニューの箱。【動き：スマホのメニュー】 -->
+        <ul class="nav-list"><!-- メニューの入れ物 -->
+          <li><a href="#problem">悩み</a></li><!-- 押すと「悩み」の場所へ移動 -->
+          <li><a href="#reason">選ばれる理由</a></li><!-- 押すと「選ばれる理由」の場所へ移動 -->
+          <li><a href="#price">料金</a></li><!-- 押すと「料金」の場所へ移動 -->
+          <li><a href="#trainer">トレーナー</a></li><!-- 押すと「トレーナー」の場所へ移動 -->
+          <li><a href="#flow">流れ</a></li><!-- 押すと「体験までの流れ」の場所へ移動 -->
+          <li><a href="#faq">よくある質問</a></li><!-- 押すと「よくある質問」の場所へ移動 -->
+        </ul><!-- リストはここで終わり -->
+      </nav><!-- メニューの箱はここで終わり -->
+      <a href="#cta" class="btn">無料体験</a><!-- 無料体験のボタン。押すと申し込みの案内（CTA）へ移動 -->
+      <button class="hamburger" aria-label="メニューを開く" aria-expanded="false"><!-- 三本線のボタン。スマホのときだけ表示する。aria-expanded="false" は「今メニューは閉じています」という印 -->
+        <span></span><!-- 1本目の線 -->
+        <span></span><!-- 2本目の線 -->
+        <span></span><!-- 3本目の線 -->
+      </button><!-- 三本線のボタンはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </header><!-- ヘッダーはここで終わり -->
+
+  <!-- ===== 2. メインビジュアル ===== -->
+  <section class="mv"><!-- ページを開いて最初に目に入る大きな部分。背景は濃い紺色 -->
+    <div class="mv-inner"><!-- 文章とイラストを横に並べる箱 -->
+      <div class="mv-text"><!-- 左がわ：文章のまとまり -->
+        <p class="mv-label">運動が苦手な人のための パーソナルジム</p><!-- 見出しの上の小さなラベル -->
+        <h1 class="mv-title">運動ゼロから、<br><span>動ける体</span>へ。</h1><!-- ページで一番大事な見出し。<span> の中だけ黄緑色にする -->
+        <p class="mv-desc">1回30分、ウェアもシューズも貸し出しで手ぶらでOK。<br>トレーナーがつきっきりで、あなたのペースに合わせます。</p><!-- 見出しの下の説明文 -->
+        <ul class="mv-points"><!-- 3つのポイントを入れるリスト -->
+          <li>1回<strong>30</strong>分</li><!-- 1つ目。<strong> は「大事なところ」という意味。数字を大きく見せる -->
+          <li>手ぶらで<strong>OK</strong></li><!-- 2つ目 -->
+          <li>体験<strong>0</strong>円</li><!-- 3つ目 -->
+        </ul><!-- リストはここで終わり -->
+        <a href="#cta" class="btn btn-large">無料体験を予約する</a><!-- 申し込みボタン。class を2つ付けて、ボタンの形＋大きさを合わせる -->
+      </div><!-- 文章のまとまりはここで終わり -->
+      <div class="mv-image"><!-- 右がわ：イラストの場所 -->
+        <img src="images/hero.svg" alt="階段をのぼるように上がっていく矢印と、ダンベル・ケトルベルのイラスト" width="560" height="440"><!-- メインビジュアルのイラスト。width と height は画像の元の大きさ -->
+      </div><!-- イラストの場所はここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- メインビジュアルはここで終わり -->
+
+  <!-- ===== 3. 悩み（PROBLEM） ===== -->
+  <section id="problem" class="section section-sub"><!-- id="problem" はこの場所の名前。背景はうすい灰色 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">PROBLEM</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">こんな理由で、<br class="sp-only">あきらめていませんか？</h2><!-- セクションの見出し。class="sp-only" の改行は、スマホのときだけ効かせる -->
+      <ul class="problem-list"><!-- 悩みを4つ入れるリスト -->
+        <li>ジムに行っても、何をすればいいかわからない</li><!-- 1つ目 -->
+        <li>まわりの人がムキムキで、気おくれしてしまう</li><!-- 2つ目 -->
+        <li>仕事が忙しくて、長い時間は通えない</li><!-- 3つ目 -->
+        <li>一人だと、どうしても続かない</li><!-- 4つ目 -->
+      </ul><!-- リストはここで終わり -->
+      <p class="problem-answer">KICKOFF GYM は、そんな人の<br class="sp-only"><strong>「はじめの一歩」</strong>のためのジムです。</p><!-- 悩みへの答え。<strong> の部分を目立たせる -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 悩みはここで終わり -->
+
+  <!-- ===== 4. 選ばれる理由（REASON） ===== -->
+  <section id="reason" class="section"><!-- id="reason" はこの場所の名前。背景は白 -->
+    <div class="inner"><!-- 中身をまとめる箱 -->
+      <p class="section-en">REASON</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">初心者に選ばれる3つの理由</h2><!-- セクションの見出し -->
+      <ul class="reason-list"><!-- 3つの理由を入れるリスト。PCでは画像の左右を交互に入れかえる -->
+        <li class="reason-item fadein"><!-- 1つ目の理由。【動き：ふわっと表示】理由ごとにふわっと出す -->
+          <img class="reason-image" src="images/reason-step.svg" alt="低い段から1段ずつのぼっていく階段のイラスト" width="480" height="320"><!-- 理由の画像 -->
+          <div class="reason-body"><!-- 説明のまとまり -->
+            <p class="reason-num">REASON <span>01</span></p><!-- 何番目の理由か -->
+            <h3 class="reason-title">運動ゼロからの<br>オーダーメイドメニュー</h3><!-- 理由の見出し -->
+            <p class="reason-text">はじめに体のかたさや筋力をいっしょに確かめて、今のあなたにできることからメニューを組みます。腕立て伏せが1回もできなくても大丈夫です。</p><!-- 理由の説明 -->
+          </div><!-- 説明のまとまりはここで終わり -->
+        </li><!-- 1つ目の理由はここで終わり -->
+        <li class="reason-item fadein"><!-- 2つ目の理由 -->
+          <img class="reason-image" src="images/reason-time.svg" alt="半分が黄緑色にぬられた時計のイラスト" width="480" height="320"><!-- 理由の画像 -->
+          <div class="reason-body"><!-- 説明のまとまり -->
+            <p class="reason-num">REASON <span>02</span></p><!-- 何番目の理由か -->
+            <h3 class="reason-title">1回30分。<br>仕事帰りに手ぶらで</h3><!-- 理由の見出し -->
+            <p class="reason-text">トレーニングは1回30分だけ。ウェア・シューズ・タオルは無料でお貸しするので、会社帰りにそのまま寄れます。朝7時から夜22時まで開いています。</p><!-- 理由の説明 -->
+          </div><!-- 説明のまとまりはここで終わり -->
+        </li><!-- 2つ目の理由はここで終わり -->
+        <li class="reason-item fadein"><!-- 3つ目の理由 -->
+          <img class="reason-image" src="images/reason-food.svg" alt="ふきだしのやりとりと、ごはんのお皿のイラスト" width="480" height="320"><!-- 理由の画像 -->
+          <div class="reason-body"><!-- 説明のまとまり -->
+            <p class="reason-num">REASON <span>03</span></p><!-- 何番目の理由か -->
+            <h3 class="reason-title">食事の相談は<br>アプリでいつでも</h3><!-- 理由の見出し -->
+            <p class="reason-text">食べたものを写真で送ると、トレーナーがひと言アドバイスを返します。「食べてはいけない」ではなく、続けられる食べ方をいっしょに考えます。</p><!-- 理由の説明 -->
+          </div><!-- 説明のまとまりはここで終わり -->
+        </li><!-- 3つ目の理由はここで終わり -->
+      </ul><!-- 理由のリストはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 選ばれる理由はここで終わり -->
+
+  <!-- ===== 5. 料金（PRICE） ===== -->
+  <section id="price" class="section section-dark"><!-- id="price" はこの場所の名前。背景は濃い紺色 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">PRICE</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">料金プラン</h2><!-- セクションの見出し -->
+      <ul class="price-list"><!-- 3つのプランを入れるリスト -->
+        <li class="price-card"><!-- 1つ目のプラン -->
+          <h3 class="price-name">無料体験</h3><!-- プランの名前 -->
+          <p class="price-num">0<span>円</span></p><!-- 値段。<span> の中は小さく表示する -->
+          <p class="price-unit">1回のみ・30分</p><!-- 回数や時間 -->
+          <ul class="price-points"><!-- プランに入っているものを入れるリスト -->
+            <li>体のチェック</li><!-- 1つ目 -->
+            <li>トレーニング体験</li><!-- 2つ目 -->
+            <li>ウェアの貸し出し</li><!-- 3つ目 -->
+          </ul><!-- リストはここで終わり -->
+          <a href="#cta" class="btn btn-outline">体験を予約する</a><!-- 予約ボタン。btn-outline は「ふちだけのボタン」 -->
+        </li><!-- 1つ目のプランはここで終わり -->
+        <li class="price-card is-recommend"><!-- 2つ目のプラン。is-recommend を付けて、目立つ見た目にする -->
+          <p class="price-badge">いちばん人気</p><!-- カードの上にのせる小さなラベル -->
+          <h3 class="price-name">週1コース</h3><!-- プランの名前 -->
+          <p class="price-num">19,800<span>円／月</span></p><!-- 値段 -->
+          <p class="price-unit">月4回・1回30分</p><!-- 回数や時間 -->
+          <ul class="price-points"><!-- プランに入っているもの -->
+            <li>オーダーメイドメニュー</li><!-- 1つ目 -->
+            <li>アプリで食事の相談</li><!-- 2つ目 -->
+            <li>ウェア・シューズの貸し出し</li><!-- 3つ目 -->
+          </ul><!-- リストはここで終わり -->
+          <a href="#cta" class="btn">体験を予約する</a><!-- 予約ボタン（黄緑色のふつうのボタン） -->
+        </li><!-- 2つ目のプランはここで終わり -->
+        <li class="price-card"><!-- 3つ目のプラン -->
+          <h3 class="price-name">週2コース</h3><!-- プランの名前 -->
+          <p class="price-num">34,800<span>円／月</span></p><!-- 値段 -->
+          <p class="price-unit">月8回・1回30分</p><!-- 回数や時間 -->
+          <ul class="price-points"><!-- プランに入っているもの -->
+            <li>オーダーメイドメニュー</li><!-- 1つ目 -->
+            <li>アプリで食事の相談</li><!-- 2つ目 -->
+            <li>月1回の体組成チェック</li><!-- 3つ目 -->
+          </ul><!-- リストはここで終わり -->
+          <a href="#cta" class="btn btn-outline">体験を予約する</a><!-- 予約ボタン（ふちだけのボタン） -->
+        </li><!-- 3つ目のプランはここで終わり -->
+      </ul><!-- プランのリストはここで終わり -->
+      <p class="price-note">※入会金・事務手数料は0円です。料金はすべて税込です。</p><!-- 補足 -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 料金はここで終わり -->
+
+  <!-- ===== 6. トレーナー（TRAINER） ===== -->
+  <section id="trainer" class="section"><!-- id="trainer" はこの場所の名前。背景は白 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">TRAINER</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">担当するトレーナー</h2><!-- セクションの見出し -->
+      <ul class="trainer-list"><!-- トレーナーを入れるリスト（2列に並べる） -->
+        <li class="trainer-card"><!-- 1人目 -->
+          <img class="trainer-image" src="images/trainer-1.svg" alt="" width="160" height="160"><!-- トレーナーのイラスト。名前を文字で書いているので alt="" にする -->
+          <div class="trainer-body"><!-- 文章のまとまり -->
+            <p class="trainer-role">ヘッドトレーナー</p><!-- 役割 -->
+            <h3 class="trainer-name">高橋 ゆうき</h3><!-- 名前（架空の人物） -->
+            <p class="trainer-text">わたし自身、学生のころは体育が苦手でした。「できなかったことが1つできた」を、いっしょに増やしていきましょう。</p><!-- ひと言 -->
+            <ul class="trainer-tags"><!-- 得意なことのラベル -->
+              <li>指導歴 8年</li><!-- 1つ目 -->
+              <li>姿勢の改善</li><!-- 2つ目 -->
+            </ul><!-- ラベルはここで終わり -->
+          </div><!-- 文章のまとまりはここで終わり -->
+        </li><!-- 1人目はここで終わり -->
+        <li class="trainer-card"><!-- 2人目 -->
+          <img class="trainer-image" src="images/trainer-2.svg" alt="" width="160" height="160"><!-- トレーナーのイラスト -->
+          <div class="trainer-body"><!-- 文章のまとまり -->
+            <p class="trainer-role">トレーナー</p><!-- 役割 -->
+            <h3 class="trainer-name">森 さくら</h3><!-- 名前（架空の人物） -->
+            <p class="trainer-text">食事のアドバイスが得意です。がまんばかりのダイエットではなく、好きなものを食べながら続ける方法をお伝えします。</p><!-- ひと言 -->
+            <ul class="trainer-tags"><!-- 得意なことのラベル -->
+              <li>指導歴 5年</li><!-- 1つ目 -->
+              <li>食事のアドバイス</li><!-- 2つ目 -->
+            </ul><!-- ラベルはここで終わり -->
+          </div><!-- 文章のまとまりはここで終わり -->
+        </li><!-- 2人目はここで終わり -->
+      </ul><!-- トレーナーのリストはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- トレーナーはここで終わり -->
+
+  <!-- ===== 7. 体験までの流れ（FLOW） ===== -->
+  <section id="flow" class="section section-sub"><!-- id="flow" はこの場所の名前。背景はうすい灰色 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">FLOW</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">無料体験までの流れ</h2><!-- セクションの見出し -->
+      <ol class="flow-list"><!-- 4つの手順を入れるリスト。<ol> は「順番があるリスト」 -->
+        <li class="flow-item"><!-- 1つ目の手順 -->
+          <p class="flow-num">01</p><!-- 手順の番号 -->
+          <h3 class="flow-title">予約する</h3><!-- 手順の見出し -->
+          <p class="flow-text">このページのボタンから、来られる日時を選びます。</p><!-- 手順の説明 -->
+        </li><!-- 1つ目の手順はここで終わり -->
+        <li class="flow-item"><!-- 2つ目の手順 -->
+          <p class="flow-num">02</p><!-- 番号 -->
+          <h3 class="flow-title">お話を聞く</h3><!-- 見出し -->
+          <p class="flow-text">運動の経験や、なりたい体についてお聞きします。</p><!-- 説明 -->
+        </li><!-- 2つ目の手順はここで終わり -->
+        <li class="flow-item"><!-- 3つ目の手順 -->
+          <p class="flow-num">03</p><!-- 番号 -->
+          <h3 class="flow-title">30分体験</h3><!-- 見出し -->
+          <p class="flow-text">体のチェックと、かんたんなトレーニングをします。</p><!-- 説明 -->
+        </li><!-- 3つ目の手順はここで終わり -->
+        <li class="flow-item"><!-- 4つ目の手順 -->
+          <p class="flow-num">04</p><!-- 番号 -->
+          <h3 class="flow-title">ゆっくり検討</h3><!-- 見出し -->
+          <p class="flow-text">その場での入会のおすすめはしません。家で考えてください。</p><!-- 説明 -->
+        </li><!-- 4つ目の手順はここで終わり -->
+      </ol><!-- 手順のリストはここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 体験までの流れはここで終わり -->
+
+  <!-- ===== 8. よくある質問（FAQ） ===== -->
+  <section id="faq" class="section"><!-- id="faq" はこの場所の名前。背景は白 -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="section-en">FAQ</p><!-- 見出しの上の小さな英語 -->
+      <h2 class="section-title">よくある質問</h2><!-- セクションの見出し -->
+      <div class="faq-list"><!-- 質問をまとめる箱 -->
+        <details class="faq-item" open><!-- 1つ目の質問。<details> は押すと開いたり閉じたりする箱。【動き：よくある質問】open で最初から開いておく -->
+          <summary class="faq-q">本当に運動したことがなくても大丈夫ですか？</summary><!-- 質問の文。ここを押すと開く／閉じる -->
+          <p class="faq-a">はい。会員さまの多くが、運動をほとんどしてこなかった方です。はじめは、いすに座ってできる運動から始めることもあります。</p><!-- 答えの文 -->
+        </details><!-- 1つ目の質問はここで終わり -->
+        <details class="faq-item"><!-- 2つ目の質問 -->
+          <summary class="faq-q">何を持っていけばいいですか？</summary><!-- 質問の文 -->
+          <p class="faq-a">何もいりません。ウェア・シューズ・タオル・お水はジムでご用意しています。</p><!-- 答えの文 -->
+        </details><!-- 2つ目の質問はここで終わり -->
+        <details class="faq-item"><!-- 3つ目の質問 -->
+          <summary class="faq-q">予約の変更や、お休みはできますか？</summary><!-- 質問の文 -->
+          <p class="faq-a">前の日の21時までにアプリから連絡いただければ、何回でも変更できます。1か月単位のお休みもできます。</p><!-- 答えの文 -->
+        </details><!-- 3つ目の質問はここで終わり -->
+      </div><!-- 質問の箱はここで終わり -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- よくある質問はここで終わり -->
+
+  <!-- ===== 9. 申し込みの案内（CTA） ===== -->
+  <section id="cta" class="cta"><!-- id="cta" はこの場所の名前。背景は黄緑色で、ページの中で一番目立たせる -->
+    <div class="inner fadein"><!-- 中身をまとめる箱。【動き：ふわっと表示】 -->
+      <p class="cta-en">KICK OFF TODAY</p><!-- 見出しの上の英語 -->
+      <h2 class="cta-title">まずは30分、<br>体を動かしてみませんか？</h2><!-- 申し込みをすすめる見出し -->
+      <p class="cta-text">無料体験は、毎月先着20名さままでです。</p><!-- 見出しの下の説明 -->
+      <a href="#" class="btn btn-large btn-dark">無料体験を予約する</a><!-- 申し込みボタン。予約のページはまだないので、今は href="#" にしておく -->
+    </div><!-- 中身の箱はここで終わり -->
+  </section><!-- 申し込みの案内はここで終わり -->
+
+  <!-- ===== 10. フッター ===== -->
+  <footer class="footer"><!-- ページの一番下の部分（フッター） -->
+    <div class="inner"><!-- 中身をまとめる箱 -->
+      <p class="footer-logo">KICKOFF GYM</p><!-- ジムの名前 -->
+      <p class="footer-info">〒000-0000 〇〇県〇〇市〇〇町4-5-6 〇〇ビル2F<br>営業時間 7:00〜22:00（年末年始のみ休み）</p><!-- 住所と営業時間 -->
+      <p class="footer-note">このサイトは練習用の架空のジムです</p><!-- 実在するジムとまちがえられないように、架空のジムだと書いておく -->
+      <small class="footer-copy">&copy; 2026 KICKOFF GYM</small><!-- 著作権の表示 -->
+    </div><!-- 中身の箱はここで終わり -->
+  </footer><!-- フッターはここで終わり -->
+
+  <a href="#" class="pagetop" aria-label="ページの一番上へ戻る">↑</a><!-- 【動き：トップへ戻るボタン】画面の右下に出るボタン。少しスクロールしたら JavaScript で表示する -->
+
+  <script src="js/main.js"></script><!-- 動きを付けるJavaScriptを読み込む。HTMLを全部読んだあとに動かしたいので、body の一番最後に書く -->
+</body><!-- 画面に表示される中身はここで終わり -->
+</html><!-- ページ全体はここで終わり -->

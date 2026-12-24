@@ -1,0 +1,1042 @@
+/* ===== 色の設定 ===== */
+/* :root はページ全体のこと。ここで「色のあだ名」を決めておく。使うときは var(--accent) のように書く */
+:root {
+  --bg: #FFFFFF;          /* ページの背景（白） */
+  --sub: #F2F4F7;         /* セクションの背景（うすい灰色） */
+  --dark: #14171F;        /* 濃い背景（ほぼ黒の紺色） */
+  --dark-2: #1F2430;      /* 濃い背景の上に置くカード（少し明るい紺色） */
+  --text: #1A1D24;        /* 文字（黒に近い紺色） */
+  --muted: #5B6270;       /* 説明の文字（灰色） */
+  --accent: #C6F432;      /* メインの色（黄緑色）。白い背景の上の文字には使わない（読みにくいため） */
+  --accent-dark: #9CC21F; /* ボタンの影（濃い黄緑色） */
+  --line: #DDE1E7;        /* 線（うすい灰色） */
+}
+
+/* ===== 基本の設定 ===== */
+html {                       /* ページのいちばん外がわの箱 */
+  scroll-behavior: smooth;   /* 【動き：メニューからの移動】なめらかにスクロールして移動する */
+  scroll-padding-top: 72px;  /* 【動き：ヘッダーの固定】移動したとき、ヘッダーの高さぶん上をあけて止まる */
+}
+
+* {                       /* * は「すべての部品」という意味 */
+  box-sizing: border-box;  /* 幅に内側の余白(padding)もふくめる */
+}
+
+body {                                     /* ページ全体の設定 */
+  margin: 0;                               /* ブラウザが最初から付けている外側の余白を消す */
+  background: var(--bg);                   /* 背景を白にする */
+  color: var(--text);                      /* 文字を黒に近い紺色にする */
+  font-family: "Noto Sans JP", sans-serif; /* 文字の形を Noto Sans JP にする */
+  font-size: 16px;                         /* 文字の大きさを16pxにする */
+  line-height: 1.8;                        /* 行の高さを文字の1.8倍にする（読みやすくなる） */
+}
+
+a {                        /* リンクの設定 */
+  color: inherit;          /* リンクを青にせず、まわりの文字と同じ色にする */
+  text-decoration: none;   /* リンクの下線を消す */
+}
+
+ul,
+ol {                       /* 箇条書きリスト（順番なし・順番あり）の設定 */
+  list-style: none;        /* 頭につく「・」や番号を消す */
+  margin: 0;               /* 外側の余白を消す */
+  padding: 0;              /* 内側の余白（左のへこみ）を消す */
+}
+
+img {                /* 画像の設定 */
+  display: block;    /* 画像の下にできる、すき間を消す */
+  max-width: 100%;   /* 箱より大きくならないようにする */
+  height: auto;      /* 高さは横幅に合わせて自動で決める（形がくずれない） */
+}
+
+.sp-only {         /* スマホのときだけ使う改行など */
+  display: none;   /* PCでは消しておく（スマホ用の @media の中で表示する） */
+}
+
+/* ===== 1. ヘッダー ===== */
+.header {                                    /* ページの一番上の部分 */
+  position: sticky;                          /* 【動き：ヘッダーの固定】スクロールしても画面の上にくっついて残る */
+  top: 0;                                    /* くっつく位置を画面の一番上にする */
+  z-index: 100;                              /* ほかの部品より上に重ねる */
+  background: var(--dark);                   /* 背景を濃い紺色にする */
+  color: #fff;                               /* 文字を白にする */
+  transition: box-shadow 0.3s;               /* 影が付くとき、0.3秒かけてゆっくり変わる */
+}
+
+.header.is-scrolled {                           /* スクロールしたとき（JavaScriptで is-scrolled を付ける） */
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);    /* 下に影を付けて、ページの上に浮いているように見せる */
+}
+
+.header-inner {                    /* ヘッダーの中身の箱 */
+  max-width: 1100px;               /* 横幅は最大1100pxまで */
+  height: 72px;                    /* 高さを72pxにする */
+  margin: 0 auto;                  /* 箱を画面の真ん中に置く */
+  padding: 0 20px;                 /* 内側の左右に20pxの余白 */
+  display: flex;                   /* ロゴ・メニュー・ボタンを横に並べる */
+  align-items: center;             /* 縦の真ん中にそろえる */
+  justify-content: space-between;  /* 左はし・真ん中・右はしに置く */
+}
+
+.logo {                                  /* ロゴ */
+  display: flex;                         /* マークと文字を横に並べる */
+  align-items: center;                   /* 縦の真ん中にそろえる */
+  gap: 10px;                             /* マークと文字の間を10pxあける */
+  font-family: "Oswald", sans-serif;     /* 細長くて力強い英語の文字にする */
+  font-size: 22px;                       /* 文字を少し大きくする */
+  font-weight: 700;                      /* 文字を太くする */
+  letter-spacing: 0.05em;                /* 文字の間を少し広げる */
+}
+
+.logo img {        /* ロゴのマーク */
+  width: 32px;     /* 横幅を32pxにする */
+  height: 32px;    /* 高さを32pxにする */
+}
+
+.nav-list {          /* メニューのリスト */
+  display: flex;     /* 項目を横に並べる */
+  gap: 28px;         /* 項目どうしの間を28pxあける */
+  font-size: 14px;   /* 文字を少し小さくする */
+  font-weight: 700;  /* 文字を太くする */
+}
+
+.nav-list a {               /* メニューのリンク */
+  transition: color 0.2s;   /* 色が変わるとき、0.2秒かけてなめらかに変わる */
+}
+
+.nav-list a:hover {         /* メニューにマウスを乗せたとき */
+  color: var(--accent);     /* 文字を黄緑色にする */
+}
+
+.btn {                                     /* ボタンの設定（ほかのボタンにも使い回す） */
+  display: inline-block;                   /* 余白を入れられるようにして、ボタンの形にする */
+  padding: 10px 24px;                      /* 内側の余白を上下10px・左右24pxにする */
+  background: var(--accent);               /* ボタンの色を黄緑色にする */
+  color: var(--dark);                      /* 文字を濃い紺色にする（黄緑色の上は白より黒のほうが読みやすい） */
+  font-weight: 900;                        /* 文字をとても太くする */
+  border: 2px solid var(--accent);         /* ふちを付ける（ふちだけのボタンと大きさをそろえるため） */
+  border-radius: 4px;                      /* 角を少しだけ丸くする（パン屋のLPとちがい、シャープな形にする） */
+  text-align: center;                      /* 文字を真ん中にそろえる */
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s; /* 【動き：ボタン】0.2秒かけてなめらかに変わる */
+}
+
+.btn:hover {                                  /* 【動き：ボタン】マウスを乗せたとき */
+  transform: translateY(-3px);                /* ボタンを3px上にうかせる */
+  box-shadow: 0 6px 0 var(--accent-dark);     /* 真下に濃い黄緑色の影を付けて、うかんだように見せる */
+}
+
+.btn-large {          /* 大きいボタン用の追加の設定（.btn といっしょに使う） */
+  padding: 18px 48px; /* 内側の余白を大きくする */
+  font-size: 18px;    /* 文字を大きくする */
+}
+
+.btn-outline {                 /* ふちだけのボタン用の追加の設定 */
+  background: transparent;     /* 背景を透明にする */
+  color: var(--accent);        /* 文字を黄緑色にする */
+}
+
+.btn-outline:hover {           /* ふちだけのボタンにマウスを乗せたとき */
+  background: var(--accent);   /* 背景を黄緑色でぬりつぶす */
+  color: var(--dark);          /* 文字を濃い紺色にする */
+}
+
+.btn-dark {                               /* 濃い色のボタン用の追加の設定（黄緑色の背景の上で使う） */
+  background: var(--dark);                /* ボタンの色を濃い紺色にする */
+  border-color: var(--dark);              /* ふちも濃い紺色にする */
+  color: var(--accent);                   /* 文字を黄緑色にする */
+}
+
+.btn-dark:hover {                         /* 濃い色のボタンにマウスを乗せたとき */
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3); /* 影を黒っぽくする（背景が黄緑色なので） */
+}
+
+.hamburger {         /* 三本線のボタン */
+  display: none;     /* PCでは表示しない */
+}
+
+/* ===== 2. メインビジュアル ===== */
+.mv {                                /* メインビジュアル全体 */
+  padding: 80px 0 96px;              /* 上に80px・下に96pxの余白 */
+  background: var(--dark);           /* 背景を濃い紺色にする */
+  color: #fff;                       /* 文字を白にする */
+  overflow: hidden;                  /* はみ出した部分をかくす */
+}
+
+.mv-inner {                        /* 文章とイラストを入れる箱 */
+  max-width: 1100px;               /* 横幅は最大1100pxまで */
+  margin: 0 auto;                  /* 箱を画面の真ん中に置く */
+  padding: 0 20px;                 /* 内側の左右に20pxの余白 */
+  display: flex;                   /* 文章とイラストを横に並べる */
+  align-items: center;             /* 縦の真ん中にそろえる */
+  gap: 40px;                       /* 文章とイラストの間を40pxあける */
+}
+
+.mv-text {    /* 左がわの文章のまとまり */
+  flex: 1;    /* 残った横幅をぜんぶ使う */
+}
+
+.mv-label {                          /* 見出しの上の小さなラベル */
+  display: inline-block;             /* 文字の長さぶんだけの幅にする */
+  margin: 0 0 20px;                  /* 下だけに20pxの余白 */
+  padding: 2px 12px;                 /* 内側の余白を上下2px・左右12pxにする */
+  border: 1px solid var(--accent);   /* 黄緑色の線で囲む */
+  color: var(--accent);              /* 文字を黄緑色にする */
+  font-size: 14px;                   /* 文字を小さめにする */
+  font-weight: 700;                  /* 文字を太くする */
+}
+
+.mv-title {               /* 大きな見出し */
+  margin: 0 0 24px;       /* 下だけに24pxの余白 */
+  font-size: 56px;        /* 文字をとても大きくする */
+  font-weight: 900;       /* 文字をとても太くする */
+  line-height: 1.3;       /* 大きい文字なので行の間をせまくする */
+  letter-spacing: 0.02em; /* 文字の間を少し広げる */
+}
+
+.mv-title span {          /* 見出しの「動ける体」の部分 */
+  color: var(--accent);   /* 黄緑色にして目立たせる */
+}
+
+.mv-desc {                           /* 見出しの下の説明文 */
+  margin: 0 0 32px;                  /* 下だけに32pxの余白 */
+  color: rgba(255, 255, 255, 0.75);  /* 白を少しすけさせて、見出しより目立たせない */
+}
+
+.mv-points {          /* 3つのポイントのリスト */
+  display: flex;      /* 横に並べる */
+  gap: 12px;          /* ポイントどうしの間を12pxあける */
+  margin: 0 0 40px;   /* 下だけに40pxの余白（ボタンとの間） */
+}
+
+.mv-points li {                   /* ポイント1つ1つ */
+  padding: 8px 16px;              /* 内側の余白を上下8px・左右16pxにする */
+  background: var(--dark-2);      /* 背景を少し明るい紺色にする */
+  border-left: 4px solid var(--accent); /* 左に黄緑色の太い線を引く */
+  font-size: 14px;                /* 文字を小さめにする */
+  font-weight: 700;               /* 文字を太くする */
+}
+
+.mv-points strong {                  /* ポイントの中の数字 */
+  margin: 0 2px;                     /* 左右に2pxのすき間 */
+  color: var(--accent);              /* 黄緑色にする */
+  font-family: "Oswald", sans-serif; /* 数字用の文字にする */
+  font-size: 22px;                   /* 数字を大きくする */
+}
+
+.mv-image {      /* 右がわのイラストの場所 */
+  width: 460px;  /* 横幅を460pxにする */
+}
+
+/* ===== セクション共通の設定 ===== */
+.section {           /* どのセクションにも付ける共通の形 */
+  padding: 100px 0;  /* 上下に100pxの余白 */
+}
+
+.section-sub {               /* 背景に色を付けたいセクション用 */
+  background: var(--sub);    /* 背景をうすい灰色にする */
+}
+
+.section-dark {              /* 背景を濃くしたいセクション用 */
+  background: var(--dark);   /* 背景を濃い紺色にする */
+  color: #fff;               /* 文字を白にする */
+}
+
+.inner {             /* 中身をまとめる箱 */
+  max-width: 1100px; /* 横幅は最大1100pxまで */
+  margin: 0 auto;    /* 箱を画面の真ん中に置く */
+  padding: 0 20px;   /* 内側の左右に20pxの余白 */
+}
+
+.section-en {                        /* 見出しの上の小さな英語 */
+  display: table;                    /* 文字の長さぶんの幅にしたまま、真ん中に置けるようにする */
+  margin: 0 auto;                    /* 真ん中に置く */
+  padding: 0 10px;                   /* 内側の左右に10pxの余白 */
+  background: var(--accent);         /* 背景を黄緑色にする */
+  color: var(--dark);                /* 文字を濃い紺色にする */
+  font-family: "Oswald", sans-serif; /* 英語用の文字にする */
+  font-size: 14px;                   /* 文字を小さくする */
+  font-weight: 500;                  /* 文字を少し太くする */
+  letter-spacing: 0.2em;             /* 文字の間を広げる */
+}
+
+.section-title {        /* セクションの見出し */
+  margin: 16px 0 56px;  /* 上に16px、下に56pxの余白 */
+  font-size: 34px;      /* 文字を大きくする */
+  font-weight: 900;     /* 文字をとても太くする */
+  line-height: 1.5;     /* 2行になるときのために行の間を少しせまくする */
+  text-align: center;   /* 真ん中にそろえる */
+}
+
+/* ===== 3. 悩み（PROBLEM） ===== */
+.problem-list {                          /* 悩みを4つ入れるリスト */
+  display: grid;                         /* マス目のように並べる */
+  grid-template-columns: repeat(2, 1fr); /* 同じ幅の列を2つ作る */
+  gap: 16px 24px;                        /* 縦のすき間16px・横のすき間24px */
+  max-width: 880px;                      /* 横幅は最大880pxまで */
+  margin: 0 auto;                        /* 真ん中に置く */
+}
+
+.problem-list li {                   /* 悩み1つ1つ */
+  position: relative;                /* チェックマークの位置の基準にする */
+  padding: 20px 24px 20px 64px;      /* 内側の余白（左はチェックマークを置くすき間） */
+  background: #fff;                  /* 背景を白にする */
+  border-radius: 4px;                /* 角を少しだけ丸くする */
+  font-weight: 700;                  /* 文字を太くする */
+}
+
+.problem-list li::before {           /* 悩みの前に付けるチェックマークの四角 */
+  content: "";                       /* 中身は空（四角の形だけ使う） */
+  position: absolute;                /* 自由な位置に置く */
+  top: 50%;                          /* 縦の真ん中あたりに置く */
+  left: 24px;                        /* 左はしから24pxの位置に置く */
+  width: 24px;                       /* 横幅を24pxにする */
+  height: 24px;                      /* 高さを24pxにする */
+  transform: translateY(-50%);       /* 自分の高さの半分だけ上にずらして、ぴったり真ん中にする */
+  background: var(--dark);           /* 四角を濃い紺色にする */
+  border-radius: 4px;                /* 角を少し丸くする */
+}
+
+.problem-list li::after {            /* 四角の中のチェックの線 */
+  content: "";                       /* 中身は空 */
+  position: absolute;                /* 自由な位置に置く */
+  top: 50%;                          /* 縦の真ん中あたりに置く */
+  left: 32px;                        /* 四角の中に入る位置 */
+  width: 8px;                        /* 横幅8px */
+  height: 13px;                      /* 高さ13px */
+  border-right: 3px solid var(--accent);  /* 右の線を黄緑色にする */
+  border-bottom: 3px solid var(--accent); /* 下の線を黄緑色にする */
+  transform: translateY(-65%) rotate(45deg); /* 45度かたむけて「✓」の形にする */
+}
+
+.problem-answer {         /* 悩みへの答え */
+  margin: 56px 0 0;       /* 上だけに56pxの余白 */
+  font-size: 24px;        /* 文字を大きくする */
+  font-weight: 900;       /* 文字をとても太くする */
+  text-align: center;     /* 真ん中にそろえる */
+}
+
+.problem-answer strong {                                     /* 「はじめの一歩」の部分 */
+  background: linear-gradient(transparent 60%, var(--accent) 60%); /* 文字の下半分だけに黄緑色のマーカーを引く */
+}
+
+/* ===== 4. 選ばれる理由（REASON） ===== */
+.reason-list {               /* 3つの理由を入れるリスト */
+  display: flex;             /* 中身を並べるために flex を使う */
+  flex-direction: column;    /* 縦に並べる */
+  gap: 80px;                 /* 理由どうしの間を80pxあける */
+}
+
+.reason-item {               /* 理由1つ分 */
+  display: flex;             /* 画像と説明を横に並べる */
+  align-items: center;       /* 縦の真ん中にそろえる */
+  gap: 56px;                 /* 画像と説明の間を56pxあける */
+}
+
+.reason-item:nth-child(even) {  /* 2番目・4番目…（偶数番目）の理由だけ */
+  flex-direction: row-reverse;  /* 並びを左右反対にする（画像が右、説明が左）。交互にするとリズムが出る */
+}
+
+.reason-image {            /* 理由の画像 */
+  width: 50%;              /* 横幅を半分にする */
+  flex-shrink: 0;          /* ちぢめない */
+  border-radius: 4px;      /* 角を少しだけ丸くする */
+}
+
+.reason-body {   /* 説明のまとまり */
+  flex: 1;       /* 残りの横幅をぜんぶ使う */
+}
+
+.reason-num {                        /* 「REASON 01」の部分 */
+  margin: 0;                         /* 最初から付いている余白を消す */
+  color: var(--muted);               /* 文字を灰色にする */
+  font-family: "Oswald", sans-serif; /* 英語用の文字にする */
+  font-size: 16px;                   /* 文字の大きさ */
+  letter-spacing: 0.15em;            /* 文字の間を広げる */
+}
+
+.reason-num span {                     /* 番号の数字 */
+  color: var(--text);                  /* 文字を黒に近い紺色にする */
+  font-size: 48px;                     /* 数字をとても大きくする */
+  font-weight: 700;                    /* 文字を太くする */
+  line-height: 1;                      /* 上下のよけいなすき間をなくす */
+  border-bottom: 6px solid var(--accent); /* 下に黄緑色の太い線を引く */
+}
+
+.reason-title {          /* 理由の見出し */
+  margin: 24px 0 16px;   /* 上に24px、下に16pxの余白 */
+  font-size: 28px;       /* 文字を大きくする */
+  font-weight: 900;      /* 文字をとても太くする */
+  line-height: 1.5;      /* 行の間を少しせまくする */
+}
+
+.reason-text {          /* 理由の説明 */
+  margin: 0;            /* 最初から付いている余白を消す */
+  color: var(--muted);  /* 文字を灰色にする */
+}
+
+/* ===== 5. 料金（PRICE） ===== */
+.price-list {                            /* 3つのプランを入れるリスト */
+  display: grid;                         /* マス目のように並べる */
+  grid-template-columns: repeat(3, 1fr); /* 同じ幅の列を3つ作る */
+  gap: 24px;                             /* 列と列の間を24pxあける */
+  align-items: center;                   /* 高さのちがうカードを縦の真ん中にそろえる */
+}
+
+.price-card {                   /* プラン1つ分のカード */
+  position: relative;           /* 「いちばん人気」のラベルの位置の基準にする */
+  padding: 40px 28px;           /* 内側の余白を上下40px・左右28pxにする */
+  background: var(--dark-2);    /* 背景を少し明るい紺色にする */
+  border: 1px solid #3A4150;    /* 少し明るい線で囲む */
+  border-radius: 4px;           /* 角を少しだけ丸くする */
+  text-align: center;           /* 中の文字を真ん中にそろえる */
+}
+
+.price-card.is-recommend {         /* おすすめのプランだけ */
+  padding: 56px 28px;              /* 上下の余白を大きくして、ほかより背を高くする */
+  border: 3px solid var(--accent); /* 黄緑色の太い線で囲んで目立たせる */
+}
+
+.price-badge {                       /* 「いちばん人気」のラベル */
+  position: absolute;                /* 自由な位置に置く */
+  top: 0;                            /* カードの上のはしに置く */
+  left: 50%;                         /* 左から50%の位置に置く */
+  margin: 0;                         /* 最初から付いている余白を消す */
+  padding: 4px 20px;                 /* 内側の余白 */
+  transform: translate(-50%, -50%);  /* 自分の大きさの半分だけ左上にずらす（ふちの上の真ん中にのる） */
+  background: var(--accent);         /* 背景を黄緑色にする */
+  color: var(--dark);                /* 文字を濃い紺色にする */
+  font-size: 14px;                   /* 文字を小さくする */
+  font-weight: 900;                  /* 文字をとても太くする */
+  white-space: nowrap;               /* 途中で改行しないようにする */
+}
+
+.price-name {         /* プランの名前 */
+  margin: 0;          /* 最初から付いている余白を消す */
+  font-size: 20px;    /* 文字を少し大きくする */
+}
+
+.price-num {                         /* 値段 */
+  margin: 12px 0 0;                  /* 上だけに12pxの余白 */
+  color: var(--accent);              /* 文字を黄緑色にする */
+  font-family: "Oswald", sans-serif; /* 数字用の文字にする */
+  font-size: 48px;                   /* 数字をとても大きくする */
+  font-weight: 700;                  /* 文字を太くする */
+  line-height: 1.2;                  /* 上下のすき間をせまくする */
+}
+
+.price-num span {                          /* 「円／月」の部分 */
+  margin-left: 4px;                        /* 数字との間を4pxあける */
+  color: #fff;                             /* 文字を白にする */
+  font-family: "Noto Sans JP", sans-serif; /* 日本語の文字にもどす */
+  font-size: 15px;                         /* 文字を小さくする */
+}
+
+.price-unit {                          /* 回数や時間 */
+  margin: 4px 0 24px;                  /* 上に4px、下に24pxの余白 */
+  color: rgba(255, 255, 255, 0.6);     /* 白を少しすけさせる */
+  font-size: 14px;                     /* 文字を小さくする */
+}
+
+.price-points {                     /* プランに入っているもののリスト */
+  margin: 0 0 32px;                 /* 下だけに32pxの余白（ボタンとの間） */
+  padding: 20px 0 0;                /* 上だけに20pxの内側の余白 */
+  border-top: 1px solid #3A4150;    /* 上に線を引いて区切る */
+  text-align: left;                 /* 文字は左そろえにする */
+  font-size: 15px;                  /* 文字を少し小さくする */
+}
+
+.price-points li::before {   /* リストの1つ1つの前に */
+  content: "✓ ";             /* チェックマークを付ける */
+  color: var(--accent);      /* 黄緑色にする */
+  font-weight: 700;          /* 太くする */
+}
+
+.price-card .btn {   /* カードの中のボタン */
+  display: block;    /* 横幅いっぱいに広げる */
+}
+
+.price-note {                          /* 料金の補足 */
+  margin: 32px 0 0;                    /* 上だけに32pxの余白 */
+  color: rgba(255, 255, 255, 0.6);     /* 白を少しすけさせる */
+  font-size: 14px;                     /* 文字を小さくする */
+  text-align: center;                  /* 真ん中にそろえる */
+}
+
+/* ===== 6. トレーナー（TRAINER） ===== */
+.trainer-list {                          /* トレーナーを入れるリスト */
+  display: grid;                         /* マス目のように並べる */
+  grid-template-columns: repeat(2, 1fr); /* 同じ幅の列を2つ作る */
+  gap: 32px;                             /* 列と列の間を32pxあける */
+}
+
+.trainer-card {                /* トレーナー1人分のカード */
+  display: flex;               /* 画像と文章を横に並べる */
+  align-items: flex-start;     /* 上のはしにそろえる */
+  gap: 24px;                   /* 画像と文章の間を24pxあける */
+  padding: 32px;               /* 内側に32pxの余白 */
+  border: 1px solid var(--line); /* うすい灰色の線で囲む */
+  border-radius: 4px;          /* 角を少しだけ丸くする */
+}
+
+.trainer-image {        /* トレーナーのイラスト */
+  flex-shrink: 0;       /* ちぢめない */
+  width: 120px;         /* 横幅を120pxにする */
+  height: 120px;        /* 高さを120pxにする */
+  border-radius: 4px;   /* 角を少しだけ丸くする */
+}
+
+.trainer-role {          /* 役割 */
+  margin: 0;             /* 最初から付いている余白を消す */
+  color: var(--muted);   /* 文字を灰色にする */
+  font-size: 13px;       /* 文字を小さくする */
+  font-weight: 700;      /* 文字を太くする */
+}
+
+.trainer-name {       /* 名前 */
+  margin: 0 0 12px;   /* 下だけに12pxの余白 */
+  font-size: 22px;    /* 文字を大きくする */
+  font-weight: 900;   /* 文字をとても太くする */
+}
+
+.trainer-text {       /* ひと言 */
+  margin: 0 0 16px;   /* 下だけに16pxの余白 */
+  font-size: 15px;    /* 文字を少し小さくする */
+}
+
+.trainer-tags {       /* 得意なことのラベルのリスト */
+  display: flex;      /* 横に並べる */
+  flex-wrap: wrap;    /* 入りきらないときは次の行に回す */
+  gap: 8px;           /* ラベルどうしの間を8pxあける */
+}
+
+.trainer-tags li {             /* ラベル1つ1つ */
+  padding: 2px 10px;           /* 内側の余白 */
+  background: var(--sub);      /* 背景をうすい灰色にする */
+  font-size: 13px;             /* 文字を小さくする */
+  font-weight: 700;            /* 文字を太くする */
+}
+
+/* ===== 7. 体験までの流れ（FLOW） ===== */
+.flow-list {                             /* 4つの手順を入れるリスト */
+  display: grid;                         /* マス目のように並べる */
+  grid-template-columns: repeat(4, 1fr); /* 同じ幅の列を4つ作る */
+  gap: 24px;                             /* 列と列の間を24pxあける */
+}
+
+.flow-item {                   /* 手順1つ分の箱 */
+  position: relative;          /* 矢印の位置の基準にする */
+  padding: 32px 24px;          /* 内側の余白 */
+  background: #fff;            /* 背景を白にする */
+  border-top: 4px solid var(--dark); /* 上に濃い紺色の太い線を引く */
+}
+
+.flow-item:not(:last-child)::after { /* 最後の手順「以外」の右がわに矢印を付ける */
+  content: "";                       /* 中身は空（三角の形だけ使う） */
+  position: absolute;                /* 自由な位置に置く */
+  top: 50%;                          /* 縦の真ん中あたりに置く */
+  right: -18px;                      /* 箱の右はしから外がわに置く（すき間の真ん中あたり） */
+  transform: translateY(-50%);       /* 縦の真ん中にする */
+  border-top: 8px solid transparent;    /* 上の線を透明にする */
+  border-bottom: 8px solid transparent; /* 下の線を透明にする */
+  border-left: 10px solid var(--dark);  /* 左の線だけ色を付けると、右向きの三角になる */
+}
+
+.flow-num {                          /* 手順の番号 */
+  margin: 0 0 8px;                   /* 下だけに8pxの余白 */
+  color: var(--accent-dark);         /* 文字を濃い黄緑色にする */
+  font-family: "Oswald", sans-serif; /* 数字用の文字にする */
+  font-size: 40px;                   /* 数字を大きくする */
+  font-weight: 700;                  /* 文字を太くする */
+  line-height: 1;                    /* 上下のよけいなすき間をなくす */
+}
+
+.flow-title {         /* 手順の見出し */
+  margin: 0 0 8px;    /* 下だけに8pxの余白 */
+  font-size: 20px;    /* 文字を少し大きくする */
+  font-weight: 900;   /* 文字をとても太くする */
+}
+
+.flow-text {           /* 手順の説明 */
+  margin: 0;           /* 最初から付いている余白を消す */
+  color: var(--muted); /* 文字を灰色にする */
+  font-size: 15px;     /* 文字を少し小さくする */
+}
+
+/* ===== 8. よくある質問（FAQ） ===== */
+.faq-list {          /* 質問をまとめる箱 */
+  max-width: 800px;  /* 横幅は最大800pxまで */
+  margin: 0 auto;    /* 真ん中に置く */
+}
+
+.faq-item {                          /* 質問1つ分の箱 */
+  border-bottom: 1px solid var(--line); /* 下にうすい灰色の線を引いて区切る */
+}
+
+.faq-item:first-child {              /* 1つ目の質問だけ */
+  border-top: 1px solid var(--line); /* 上にも線を引く */
+}
+
+.faq-q {                         /* 質問の文（押せる部分） */
+  position: relative;            /* 「Q」と「＋」の位置の基準にする */
+  padding: 24px 56px 24px 48px;  /* 内側の余白（左右は「Q」と「＋」を置くすき間） */
+  font-weight: 700;              /* 文字を太くする */
+  cursor: pointer;               /* マウスを乗せると指のマークになる */
+  list-style: none;              /* 最初から付いている「▶」のマークを消す */
+}
+
+.faq-q::-webkit-details-marker { /* Safari など一部のブラウザ用 */
+  display: none;                 /* 最初から付いている「▶」のマークを消す */
+}
+
+.faq-q::before {                       /* 質問の文の前に「Q」を付ける */
+  content: "Q";                        /* 「Q」という文字を入れる */
+  position: absolute;                  /* 自由な位置に置く */
+  top: 50%;                            /* 縦の真ん中あたりに置く */
+  left: 8px;                           /* 左はしから8pxの位置に置く */
+  transform: translateY(-50%);         /* 縦の真ん中にする */
+  font-family: "Oswald", sans-serif;   /* 英語用の文字にする */
+  font-size: 24px;                     /* 「Q」を大きくする */
+  font-weight: 700;                    /* 太くする */
+}
+
+.faq-q::after {                  /* 質問の文の右はしに「＋」を付ける */
+  content: "＋";                 /* 「＋」という文字を入れる */
+  position: absolute;            /* 自由な位置に置く */
+  top: 50%;                      /* 縦の真ん中あたりに置く */
+  right: 16px;                   /* 右はしから16pxの位置に置く */
+  transform: translateY(-50%);   /* 縦の真ん中にする */
+  font-size: 20px;               /* 「＋」を大きくする */
+}
+
+.faq-item[open] .faq-q::after {  /* 質問が開いているときだけ */
+  content: "－";                 /* 「＋」を「－」に変える */
+}
+
+.faq-a {                       /* 答えの文 */
+  margin: 0;                   /* 最初から付いている余白を消す */
+  padding: 0 16px 24px 48px;   /* 内側の余白（左は質問の文と頭をそろえる） */
+  color: var(--muted);         /* 文字を灰色にする */
+}
+
+/* ===== 9. 申し込みの案内（CTA） ===== */
+.cta {                       /* 申し込みの案内の全体 */
+  padding: 100px 0;          /* 上下に100pxの余白 */
+  background: var(--accent); /* 背景を黄緑色にして、ページの中で一番目立たせる */
+  color: var(--dark);        /* 文字を濃い紺色にする */
+  text-align: center;        /* 真ん中にそろえる */
+}
+
+.cta-en {                            /* 見出しの上の英語 */
+  margin: 0;                         /* 最初から付いている余白を消す */
+  font-family: "Oswald", sans-serif; /* 英語用の文字にする */
+  font-size: 16px;                   /* 文字の大きさ */
+  letter-spacing: 0.3em;             /* 文字の間を大きく広げる */
+}
+
+.cta-title {          /* 申し込みをすすめる見出し */
+  margin: 8px 0 16px; /* 上に8px、下に16pxの余白 */
+  font-size: 40px;    /* 文字を大きくする */
+  font-weight: 900;   /* 文字をとても太くする */
+  line-height: 1.5;   /* 行の間を少しせまくする */
+}
+
+.cta-text {          /* 見出しの下の説明 */
+  margin: 0 0 40px;  /* 下だけに40pxの余白（ボタンとの間） */
+  font-size: 18px;   /* 文字を少し大きくする */
+  font-weight: 700;  /* 文字を太くする */
+}
+
+/* ===== 10. フッター ===== */
+.footer {                  /* フッターの全体 */
+  padding: 48px 0 32px;    /* 内側の余白（上48px・下32px） */
+  background: var(--dark); /* 背景を濃い紺色にする */
+  color: #fff;             /* 文字を白にする */
+  text-align: center;      /* 真ん中にそろえる */
+}
+
+.footer-logo {                       /* ジムの名前 */
+  margin: 0 0 12px;                  /* 下だけに12pxの余白 */
+  font-family: "Oswald", sans-serif; /* ヘッダーのロゴと同じ文字にする */
+  font-size: 24px;                   /* 文字を大きくする */
+  font-weight: 700;                  /* 文字を太くする */
+  letter-spacing: 0.05em;            /* 文字の間を少し広げる */
+}
+
+.footer-info {       /* 住所と営業時間 */
+  margin: 0 0 24px;  /* 下だけに24pxの余白 */
+  font-size: 14px;   /* 文字を小さくする */
+  opacity: 0.7;      /* 少しすけさせて、ジムの名前より目立たせない */
+}
+
+.footer-note {                               /* 「練習用の架空のジムです」という一文 */
+  display: inline-block;                     /* 文字の長さぶんだけの幅にする */
+  margin: 0 0 16px;                          /* 下だけに16pxの余白 */
+  padding: 4px 16px;                         /* 内側の余白 */
+  border: 1px solid rgba(255, 255, 255, 0.4); /* うすい白の線で囲む */
+  font-size: 13px;                           /* 文字を小さくする */
+}
+
+.footer-copy {       /* 著作権の表示 */
+  display: block;    /* 1行ぜんぶを使う */
+  font-size: 12px;   /* 文字をさらに小さくする */
+  opacity: 0.5;      /* もう少しすけさせる */
+}
+
+/* ===== 【動き：トップへ戻るボタン】 ===== */
+.pagetop {                              /* 右下のボタン */
+  position: fixed;                      /* スクロールしても、画面の同じ場所に置いたままにする */
+  right: 24px;                          /* 右はしから24pxの位置 */
+  bottom: 24px;                         /* 下はしから24pxの位置 */
+  z-index: 90;                          /* ほかの部品より上に重ねる（ヘッダーよりは下） */
+  display: flex;                        /* 中の矢印を真ん中に置くために使う */
+  align-items: center;                  /* 矢印を縦の真ん中に置く */
+  justify-content: center;              /* 矢印を横の真ん中に置く */
+  width: 52px;                          /* 横幅を52pxにする */
+  height: 52px;                         /* 高さを52pxにする */
+  background: var(--dark);              /* 背景を濃い紺色にする */
+  color: var(--accent);                 /* 矢印を黄緑色にする */
+  border: 2px solid var(--accent);      /* 黄緑色の線で囲む */
+  border-radius: 4px;                   /* 角を少しだけ丸くする */
+  font-size: 22px;                      /* 矢印を大きくする */
+  font-weight: 700;                     /* 矢印を太くする */
+  opacity: 0;                           /* 最初は透明にする */
+  visibility: hidden;                   /* 最初は見えないようにする（押せないようにする） */
+  transition: opacity 0.3s, visibility 0.3s, transform 0.2s; /* 0.3秒かけてふわっと出る */
+}
+
+.pagetop.is-visible {   /* JavaScriptで is-visible が付いたとき */
+  opacity: 1;           /* はっきり見えるようにする */
+  visibility: visible;  /* 見えるようにする（押せるようになる） */
+}
+
+.pagetop:hover {               /* マウスを乗せたとき */
+  transform: translateY(-3px); /* 3px上にうかせる */
+}
+
+/* ===== 【動き：ふわっと表示】 ===== */
+.fadein {                                     /* ふわっと表示したい部品の、最初の状態 */
+  opacity: 0;                                 /* 最初は透明にする */
+  transform: translateY(24px);                /* 最初は24px下にずらしておく */
+  transition: opacity 0.6s, transform 0.6s;   /* 0.6秒かけてゆっくり変わる */
+}
+
+.fadein.is-show {           /* JavaScriptで is-show が足されたとき */
+  opacity: 1;               /* はっきり見えるようにする */
+  transform: translateY(0); /* 元の位置にもどす（下からふわっと上がってくる） */
+}
+
+
+/* ==================================================
+   ここから下は、スマホ用の設定
+   ================================================== */
+@media (max-width: 767px) { /* 画面の幅が767px以下のとき（スマホのとき）だけ使う */
+  body {               /* ページ全体 */
+    font-size: 15px;   /* 文字を少し小さくする（PCは16px） */
+  }
+
+  .sp-only {          /* スマホのときだけ使う改行 */
+    display: inline;  /* 表示する（PCでは消していた） */
+  }
+
+  /* ----- 1. ヘッダー（スマホ） ----- */
+  html {                       /* ページのいちばん外がわの箱 */
+    scroll-padding-top: 60px;  /* ヘッダーの高さ（スマホは60px）にそろえる */
+  }
+
+  .header-inner {      /* ヘッダーの中身の箱 */
+    height: 60px;      /* 高さを60pxにする（PCは72px） */
+    padding: 0 16px;   /* 内側の左右の余白を16pxにする */
+    gap: 12px;         /* ロゴ・ボタン・三本線の間を12pxあける */
+  }
+
+  .logo {              /* ロゴ */
+    font-size: 18px;   /* 文字を小さくする（PCは22px） */
+  }
+
+  .logo img {          /* ロゴのマーク */
+    width: 28px;       /* 少し小さくする */
+    height: 28px;
+  }
+
+  /* 【動き：スマホのメニュー】ここから */
+  .nav {                                        /* メニュー（スマホでは、ヘッダーの下に開く） */
+    position: absolute;                         /* 自由な位置に置く。基準はヘッダー */
+    top: 100%;                                  /* ヘッダーのすぐ下に置く */
+    left: 0;                                    /* 左はしをヘッダーに合わせる */
+    right: 0;                                   /* 右はしをヘッダーに合わせる（横幅いっぱい） */
+    background: var(--dark);                    /* 背景を濃い紺色にする */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);  /* 下に影を付ける */
+    opacity: 0;                                 /* 最初は透明にする */
+    visibility: hidden;                         /* 最初は見えないようにする（押せないようにする） */
+    transition: opacity 0.3s, visibility 0.3s;  /* 0.3秒かけてふわっと開け閉めする */
+  }
+
+  .header.is-open .nav {  /* ヘッダーに is-open が付いたときのメニュー */
+    opacity: 1;           /* はっきり見えるようにする */
+    visibility: visible;  /* 見えるようにする（押せるようになる） */
+  }
+
+  .nav-list {               /* メニューのリスト */
+    flex-direction: column; /* 項目を縦に並べる */
+    gap: 0;                 /* すき間をなくして、かわりに線で区切る */
+    font-size: 15px;        /* 文字の大きさ */
+  }
+
+  .nav-list a {                          /* メニューの中のリンク1つ1つ */
+    display: block;                      /* 行のどこを押しても反応するようにする */
+    padding: 14px 16px;                  /* 指で押しやすい大きさにする */
+    border-top: 1px solid #3A4150;       /* 上に線を引いて区切る */
+  }
+
+  .hamburger {                      /* 三本線のボタン */
+    display: flex;                  /* 表示する（PCでは消していた） */
+    flex-direction: column;         /* 中の線を縦に並べる */
+    justify-content: space-between; /* 線を上・真ん中・下に均等に置く */
+    width: 28px;                    /* 横幅を28pxにする */
+    height: 20px;                   /* 高さを20pxにする */
+    padding: 0;                     /* 最初から付いている内側の余白を消す */
+    background: none;               /* 最初から付いている灰色の背景を消す */
+    border: none;                   /* 最初から付いているふちを消す */
+    cursor: pointer;                /* マウスを乗せると指のマークになる */
+  }
+
+  .hamburger span {          /* 三本線の1本1本 */
+    display: block;          /* 横幅や高さを決められるようにする */
+    height: 3px;             /* 線の太さを3pxにする */
+    background: #fff;        /* 線を白にする（背景が濃いため） */
+    border-radius: 3px;      /* 線のはしを丸くする */
+    transition: transform 0.3s, opacity 0.3s; /* 形が変わるとき、0.3秒かけてなめらかに変わる */
+  }
+
+  .header.is-open .hamburger span:nth-child(1) { /* メニューが開いているときの1本目の線 */
+    transform: translateY(8.5px) rotate(45deg);  /* 真ん中まで下げて45度かたむける */
+  }
+
+  .header.is-open .hamburger span:nth-child(2) { /* 2本目の線 */
+    opacity: 0;                                  /* 見えなくする */
+  }
+
+  .header.is-open .hamburger span:nth-child(3) { /* 3本目の線 */
+    transform: translateY(-8.5px) rotate(-45deg); /* 真ん中まで上げて反対に45度かたむける → 「×」の形になる */
+  }
+  /* 【動き：スマホのメニュー】ここまで */
+
+  .header-inner .btn { /* ヘッダーの中の「無料体験」ボタンだけ */
+    margin-left: auto; /* ボタンを右によせる */
+    padding: 6px 14px; /* ボタンを小さくする */
+    font-size: 14px;   /* 文字を小さくする */
+  }
+
+  /* ----- 2. メインビジュアル（スマホ） ----- */
+  .mv {                   /* メインビジュアル全体 */
+    padding: 40px 0 64px; /* 上下の余白を小さくする */
+  }
+
+  .mv-inner {                       /* 文章とイラストを入れる箱 */
+    flex-direction: column-reverse; /* 縦に並べて順番を逆にする → イラストが上、文章が下 */
+    gap: 24px;                      /* イラストと文章の間を24pxにする */
+    padding: 0 16px;                /* 内側の左右の余白を16pxにする */
+    text-align: center;             /* 中の文字やボタンを真ん中にそろえる */
+  }
+
+  .mv-image {        /* イラストの場所 */
+    width: 100%;     /* 横幅を画面いっぱいにする */
+  }
+
+  .mv-image img {      /* イラスト */
+    max-width: 300px;  /* 横幅は最大300pxまで */
+    margin: 0 auto;    /* 真ん中に置く */
+  }
+
+  .mv-title {        /* 大きな見出し */
+    font-size: 34px; /* 文字を小さくする（PCは56px） */
+  }
+
+  .mv-desc {         /* 説明文 */
+    font-size: 14px; /* 文字を少し小さくする */
+    text-align: left; /* 長い文なので左そろえにする */
+  }
+
+  .mv-desc br {      /* 説明文の中の改行 */
+    display: none;   /* せまい画面では自然に折り返すので、改行を消す */
+  }
+
+  .mv-points {                /* 3つのポイント */
+    justify-content: center;  /* 真ん中に置く */
+    gap: 8px;                 /* すき間を小さくする */
+  }
+
+  .mv-points li {        /* ポイント1つ1つ */
+    padding: 6px 10px;   /* 内側の余白を小さくする */
+    font-size: 12px;     /* 文字を小さくする */
+  }
+
+  .mv-points strong {  /* ポイントの中の数字 */
+    font-size: 18px;   /* 少し小さくする（PCは22px） */
+  }
+
+  .btn-large {          /* 大きいボタン */
+    display: block;     /* 横幅いっぱいに広げる（指で押しやすくする） */
+    padding: 16px 24px; /* 内側の余白を小さくする */
+    font-size: 16px;    /* 文字を少し小さくする */
+  }
+
+  /* ----- セクション共通（スマホ） ----- */
+  .section {          /* セクション */
+    padding: 64px 0;  /* 上下の余白を小さくする（PCは100px） */
+  }
+
+  .inner {            /* 中身をまとめる箱 */
+    padding: 0 16px;  /* 内側の左右の余白を16pxにする */
+  }
+
+  .section-title {        /* セクションの見出し */
+    margin-bottom: 40px;  /* 下の余白を小さくする */
+    font-size: 24px;      /* 文字を小さくする（PCは34px） */
+  }
+
+  /* ----- 3. 悩み（スマホ） ----- */
+  .problem-list {                 /* 悩みのリスト */
+    grid-template-columns: 1fr;   /* 1列にする（PCは2列） */
+    gap: 12px;                    /* すき間を小さくする */
+  }
+
+  .problem-list li {                /* 悩み1つ1つ */
+    padding: 16px 16px 16px 56px;   /* 内側の余白を小さくする */
+    font-size: 14px;                /* 文字を小さくする */
+  }
+
+  .problem-list li::before {  /* チェックマークの四角 */
+    left: 16px;               /* 左の位置をそろえる */
+  }
+
+  .problem-list li::after {   /* チェックの線 */
+    left: 24px;               /* 四角に合わせて動かす */
+  }
+
+  .problem-answer {     /* 悩みへの答え */
+    margin-top: 40px;   /* 上の余白を小さくする */
+    font-size: 18px;    /* 文字を小さくする（PCは24px） */
+  }
+
+  /* ----- 4. 選ばれる理由（スマホ） ----- */
+  .reason-list {   /* 理由のリスト */
+    gap: 56px;     /* 理由どうしの間を小さくする */
+  }
+
+  .reason-item,
+  .reason-item:nth-child(even) { /* 理由1つ分（偶数番目もふくめて） */
+    flex-direction: column;      /* 画像が上、説明が下の縦並びにする（左右の入れかえもやめる） */
+    gap: 24px;                   /* 画像と説明の間を24pxにする */
+  }
+
+  .reason-image {   /* 理由の画像 */
+    width: 100%;    /* 横幅いっぱいにする（PCは50%） */
+  }
+
+  .reason-num span {  /* 番号の数字 */
+    font-size: 40px;  /* 少し小さくする */
+  }
+
+  .reason-title {     /* 理由の見出し */
+    margin-top: 16px; /* 上の余白を小さくする */
+    font-size: 22px;  /* 文字を小さくする（PCは28px） */
+  }
+
+  /* ----- 5. 料金（スマホ） ----- */
+  .price-list {                  /* プランのリスト */
+    grid-template-columns: 1fr;  /* 1列にする（PCは3列） */
+    gap: 32px;                   /* カードどうしの間を32pxにする（ラベルがはみ出すすき間） */
+  }
+
+  .price-card.is-recommend {  /* おすすめのプラン */
+    padding: 48px 24px 40px;  /* 上下の余白を少し小さくする */
+    order: -1;                /* 一番上に移動する（スマホでは最初に見せたいため） */
+  }
+
+  /* ----- 6. トレーナー（スマホ） ----- */
+  .trainer-list {                /* トレーナーのリスト */
+    grid-template-columns: 1fr;  /* 1列にする（PCは2列） */
+    gap: 20px;                   /* すき間を小さくする */
+  }
+
+  .trainer-card {          /* トレーナー1人分のカード */
+    flex-direction: column; /* 画像が上、文章が下の縦並びにする */
+    align-items: center;    /* 真ん中にそろえる */
+    padding: 24px 20px;     /* 内側の余白を小さくする */
+    text-align: center;     /* 文字を真ん中にそろえる */
+  }
+
+  .trainer-image {   /* トレーナーのイラスト */
+    width: 96px;     /* 少し小さくする */
+    height: 96px;
+  }
+
+  .trainer-text {      /* ひと言 */
+    text-align: left;  /* 長い文なので左そろえにもどす */
+  }
+
+  .trainer-tags {             /* ラベルのリスト */
+    justify-content: center;  /* 真ん中に置く */
+  }
+
+  /* ----- 7. 体験までの流れ（スマホ） ----- */
+  .flow-list {                   /* 手順のリスト */
+    grid-template-columns: 1fr;  /* 1列にする（PCは4列） */
+    gap: 28px;                   /* すき間を28pxにする（下向きの矢印を置くすき間） */
+  }
+
+  .flow-item {            /* 手順1つ分 */
+    padding: 24px 20px;   /* 内側の余白を小さくする */
+  }
+
+  .flow-item:not(:last-child)::after {  /* 矢印 */
+    top: auto;                          /* 縦の真ん中に置くのをやめる */
+    bottom: -22px;                      /* 箱の下に置く */
+    right: 50%;                         /* 横の真ん中あたりに置く */
+    transform: translateX(50%);         /* ぴったり真ん中にする */
+    border-left: 8px solid transparent; /* 左の線を透明にする */
+    border-right: 8px solid transparent; /* 右の線を透明にする */
+    border-top: 10px solid var(--dark); /* 上の線だけ色を付けると、下向きの三角になる */
+    border-bottom: none;                /* 下の線は使わない */
+  }
+
+  /* ----- 8. よくある質問（スマホ） ----- */
+  .faq-q {                      /* 質問の文 */
+    padding: 20px 40px 20px 40px; /* 内側の余白を小さくする */
+    font-size: 15px;            /* 文字を少し小さくする */
+  }
+
+  .faq-q::before {  /* 「Q」 */
+    left: 4px;      /* 左の位置を少しよせる */
+  }
+
+  .faq-q::after {  /* 「＋」 */
+    right: 8px;    /* 右の位置を少しよせる */
+  }
+
+  .faq-a {                     /* 答えの文 */
+    padding: 0 8px 20px 40px;  /* 内側の余白を小さくする */
+    font-size: 14px;           /* 文字を少し小さくする */
+  }
+
+  /* ----- 9. 申し込みの案内（スマホ） ----- */
+  .cta {              /* 申し込みの案内 */
+    padding: 64px 0;  /* 上下の余白を小さくする */
+  }
+
+  .cta-title {        /* 見出し */
+    font-size: 24px;  /* 文字を小さくする（PCは40px） */
+  }
+
+  .cta-text {         /* 説明 */
+    font-size: 15px;  /* 文字を小さくする */
+  }
+
+  /* ----- トップへ戻るボタン（スマホ） ----- */
+  .pagetop {        /* 右下のボタン */
+    right: 16px;    /* 右の位置を少しよせる */
+    bottom: 16px;   /* 下の位置を少しよせる */
+    width: 44px;    /* 少し小さくする */
+    height: 44px;
+  }
+}
